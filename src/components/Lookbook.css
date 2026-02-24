@@ -1,0 +1,256 @@
+/* ===== Lookbook — Editorial Grid ===== */
+.look {
+  padding: var(--section-v) var(--gutter);
+  background: var(--ink-soft);
+}
+
+.look__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── Header (mirrors BentoGrid) ── */
+.look__header {
+  max-width: 700px;
+  margin: 0 auto 5rem;
+  text-align: center;
+}
+
+.look__eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.look__eyebrow::before,
+.look__eyebrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 32px;
+  height: 1px;
+  background: var(--smoke);
+}
+.look__eyebrow::before { right: calc(100% + 12px); }
+.look__eyebrow::after  { left:  calc(100% + 12px); }
+
+.look__heading {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--ivory);
+  line-height: 1.05;
+}
+
+.look__heading em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--champagne);
+}
+
+/* ── Shared tokens ── */
+.look__tag {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.look__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ivory);
+  line-height: 1.25;
+}
+
+.look__desc {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--stone);
+}
+
+.look__line {
+  width: 40px;
+  height: 2px;
+  background: var(--champagne);
+  border-radius: 1px;
+  transition: width 0.5s var(--ease-expo);
+}
+
+/* ───────────────────────────────
+   Featured scene — wide hero card
+   ─────────────────────────────── */
+.look__feature {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--ink-mid);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  transition: box-shadow 0.5s;
+}
+
+.look__feature:hover {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.look__feature:hover .look__line {
+  width: 72px;
+}
+
+.look__feature-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.look__feature-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 340px;
+  transition: transform 0.6s var(--ease-expo);
+}
+
+.look__feature:hover .look__feature-img {
+  transform: scale(1.04);
+}
+
+.look__feature-num {
+  position: absolute;
+  bottom: 1rem;
+  right: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.08);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.look__feature-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: clamp(2rem, 4vw, 3.5rem);
+}
+
+.look__feature-text .look__title {
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+}
+
+.look__feature-text .look__desc {
+  max-width: 340px;
+}
+
+/* ───────────────────────────────
+   4-column card grid
+   ─────────────────────────────── */
+.look__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.look__card {
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--ink-mid);
+  transition: transform 0.5s var(--ease-expo), box-shadow 0.5s;
+  will-change: transform;
+}
+
+.look__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.look__card:hover .look__line {
+  width: 72px;
+}
+
+.look__card-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+}
+
+.look__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-expo);
+}
+
+.look__card:hover .look__card-img {
+  transform: scale(1.04);
+}
+
+.look__card-num {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 1rem;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.08);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.look__card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .look__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .look__header {
+    margin-bottom: 3rem;
+  }
+
+  .look__feature {
+    grid-template-columns: 1fr;
+  }
+
+  .look__feature-img {
+    min-height: 240px;
+    aspect-ratio: 16 / 9;
+  }
+
+  .look__feature-text {
+    padding: 1.5rem;
+  }
+
+  .look__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .look__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .look__card-img-wrap {
+    aspect-ratio: 16 / 10;
+  }
+}

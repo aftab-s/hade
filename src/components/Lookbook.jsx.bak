@@ -1,0 +1,176 @@
+import { useRef, useState } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+import './Lookbook.css';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const scenes = [
+  {
+    id: 1,
+    location: 'Dubai',
+    setting: 'Business District',
+    desc: 'Tailored trousers, linen blazer, polished concrete. Elevated sophistication.',
+    imgLabel: 'Dubai Corporate Look',
+    imgSrc: '/Images/dubai.png',
+  },
+  {
+    id: 2,
+    location: 'Western Ghats',
+    setting: 'Monsoon Trail',
+    desc: 'Cargo joggers, tech shell, laterite & mist. Adventure-ready comfort.',
+    imgLabel: 'Western Ghats Trek',
+    imgSrc: '/Images/wg.png',
+  },
+  {
+    id: 3,
+    location: 'Tokyo',
+    setting: 'Street Style',
+    desc: 'Wide-leg denim, structured overcoat, minimalism. Urban edge refined.',
+    imgLabel: 'Tokyo Street Style',
+    imgSrc: '/Images/tokyo.png',
+  },
+  {
+    id: 4,
+    location: 'Copenhagen',
+    setting: 'Gallery Opening',
+    desc: 'Soft knit, relaxed tailoring, architectural lines. Scandinavian elegance.',
+    imgLabel: '/Images/tokyo.png',
+  },
+  {
+    id: 5,
+    location: 'Goa',
+    setting: 'Weekend Escape',
+    desc: 'Rolled linen, open collar, salt-air breeze. Effortless leisure style.',
+    imgLabel: 'Goa Weekend',
+  },
+];
+
+export default function Lookbook() {
+  const ref = useRef(null);
+  const [active, setActive] = useState(0);
+
+  useGSAP(() => {
+    gsap.from('.look__label', {
+      x: -60,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: ref.current, start: 'top 75%' },
+    });
+
+    gsap.from('.look__heading-line', {
+      y: 80,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.12,
+      ease: 'power4.out',
+      scrollTrigger: { trigger: ref.current, start: 'top 75%' },
+    });
+
+    gsap.from('.look__pill', {
+      scale: 0.8,
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.06,
+      ease: 'back.out(2)',
+      scrollTrigger: { trigger: '.look__tabs', start: 'top 85%' },
+    });
+
+    gsap.from('.look__showcase', {
+      y: 60,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '.look__showcase', start: 'top 85%' },
+    });
+  }, { scope: ref });
+
+  const current = scenes[active];
+
+  return (
+    <section ref={ref} className="look" id="lookbook">
+      {/* Subtle grid texture */}
+      <div className="look__bg-grid" aria-hidden="true" />
+
+      <div className="look__inner">
+        {/* ── Header ── */}
+        <div className="look__header">
+          <span className="look__label">Lookbook</span>
+          <h2 className="look__heading">
+            <span className="look__heading-line">Styled for every</span>
+            <span className="look__heading-line look__heading-em">
+              terrain <span>&amp;</span> occasion.
+            </span>
+          </h2>
+        </div>
+
+        {/* ── Location tabs ── */}
+        <div className="look__tabs">
+          {scenes.map((s, i) => (
+            <button
+              key={s.id}
+              className={`look__pill ${i === active ? 'look__pill--active' : ''}`}
+              onClick={() => setActive(i)}
+            >
+              <span className="look__pill-num">0{i + 1}</span>
+              {s.location}
+            </button>
+          ))}
+        </div>
+
+        {/* ── Showcase ── */}
+        <div className="look__showcase">
+          {/* Image */}
+          <div className="look__img-wrap">
+            {current.imgSrc ? (
+              <img
+                key={current.id}
+                src={current.imgSrc}
+                alt={current.imgLabel}
+                className="look__img"
+              />
+            ) : (
+              <div key={current.id} className="look__img img-placeholder">
+                <span>{current.imgLabel}</span>
+              </div>
+            )}
+            {/* Floating location badge */}
+            <div className="look__badge">
+              <span className="look__badge-dot" />
+              <span className="look__badge-text">{current.location}</span>
+            </div>
+          </div>
+
+          {/* Text overlay panel */}
+          <div className="look__info">
+            <span className="look__info-num">0{active + 1}</span>
+            <h3 className="look__info-setting">{current.setting}</h3>
+            <p className="look__info-desc">{current.desc}</p>
+            <div className="look__info-line" />
+          </div>
+        </div>
+
+        {/* ── Thumbnails ── */}
+        <div className="look__thumbs">
+          {scenes.map((s, i) => (
+            <button
+              key={s.id}
+              className={`look__thumb ${i === active ? 'look__thumb--active' : ''}`}
+              onClick={() => setActive(i)}
+              aria-label={s.location}
+            >
+              {s.imgSrc ? (
+                <img src={s.imgSrc} alt={s.imgLabel} />
+              ) : (
+                <div className="img-placeholder"><span>{s.imgLabel}</span></div>
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
