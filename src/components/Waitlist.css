@@ -159,29 +159,30 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--gutter);
+  padding: var(--section-v) var(--gutter);
   overflow: hidden;
 }
 
 .wl__visual-img {
+  position: relative;
   width: 100%;
-  max-width: 480px;
+  max-width: 520px;
   aspect-ratio: 1 / 1;
   border-radius: 6px;
   overflow: hidden;
-  position: relative;
 }
 
 .wl__visual-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .wl__visual-badge {
   position: absolute;
-  bottom: 2rem;
-  left: 2rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -227,13 +228,12 @@
 
   .wl__visual {
     order: 1;
-    height: 50vw;
-    min-height: 220px;
-    max-height: 360px;
+    padding: clamp(2rem, 6vw, 3rem) var(--gutter);
   }
 
   .wl__visual-img {
-    min-height: 100%;
+    max-width: 320px;
+    margin: 0 auto;
   }
 
   .wl__btn { width: 100%; }

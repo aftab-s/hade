@@ -101,10 +101,10 @@ export default function Waitlist() {
       <div className="wl__visual">
         <div className="wl__visual-img">
           <img src="/Images/lifestyle.png" alt="HADE Lifestyle" />
-        </div>
-        <div className="wl__visual-badge">
-          <span>July</span>
-          <strong>2026</strong>
+          <div className="wl__visual-badge">
+            <span>July</span>
+            <strong>2026</strong>
+          </div>
         </div>
       </div>
     </section>
